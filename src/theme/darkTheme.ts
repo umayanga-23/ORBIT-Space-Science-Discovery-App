@@ -1,0 +1,61 @@
+import { AppTheme, dimensions, radius, spacing, typography } from './tokens';
+
+/**
+ * Dark Mode tokens preserved directly from the approved ORBIT Figma design.
+ */
+export const darkTheme: AppTheme = {
+  mode: 'dark',
+  colors: {
+    background: '#070B1B',
+    backgroundOverlay: 'rgba(5, 6, 19, 0.30)',
+    surface: '#11182E',
+    surfaceElevated: '#17264F',
+    surfaceThumbnail: '#1F2E5C',
+    surfaceMuted: '#0B1124',
+    textPrimary: '#F0F5FF',
+    textSecondary: '#94A6C7',
+    textMuted: '#7889AB',
+    textOnPrimary: '#F0F5FF',
+    primary: '#406EF2',
+    primaryPressed: '#315AD4',
+    accent: '#40D6F2',
+    accentText: '#40D6F2',
+    accentSecondary: '#845AF2',
+    accentSoft: 'rgba(64, 214, 242, 0.14)',
+    chipActiveBackground: '#1F4778',
+    chipActiveBorder: '#40D6F2',
+    chipActiveText: '#40D6F2',
+    border: '#2B3857',
+    borderSubtle: 'rgba(51, 64, 97, 0.55)',
+    success: '#34D399',
+    warning: '#FBBF24',
+    error: '#F87171',
+    tabBarBackground: '#0B1124',
+    tabBarBorder: '#2B3857',
+    tabBarActive: '#40D6F2',
+    tabBarInactive: '#94A6C7',
+    tabBarIndicator: '#40D6F2',
+    starColor: 'rgba(240, 245, 255, 0.75)',
+    overlay: 'rgba(5, 6, 19, 0.72)',
+  },
+  spacing,
+  radius,
+  typography,
+  dimensions,
+  shadows: {
+    card: {
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.32,
+      shadowRadius: 14,
+      elevation: 5,
+    },
+    featured: {
+      shadowColor: '#04081A',
+      shadowOffset: { width: 0, height: 10 },
+      shadowOpacity: 0.42,
+      shadowRadius: 20,
+      elevation: 8,
+    },
+  },
+};
