@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Image, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -34,6 +35,7 @@ type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
 const DEMO_USERNAME = 'emilys';
 const DEMO_PASS_VALUE = 'emilyspass';
+const LOGIN_PLANET_IMAGE = require('../../../assets/login-planet.jpg');
 
 export function LoginScreen({ navigation, route }: Props) {
   const theme = useTheme();
@@ -128,19 +130,26 @@ export function LoginScreen({ navigation, route }: Props) {
         accessible={false}
         importantForAccessibility="no-hide-descendants"
       >
-        <Animated.View
-          style={[
-            styles.orbitalHalo,
-            animatedEmblemStyle,
-            {
-              backgroundColor:
-                theme.mode === 'dark' ? 'rgba(31, 48, 92, 0.85)' : 'rgba(255, 255, 255, 0.92)',
-            },
-          ]}
-        >
-          <View style={[styles.planetCore, { backgroundColor: theme.colors.accentSecondary }]}>
-            <View style={[styles.planetHighlight, { backgroundColor: theme.colors.accent }]} />
-          </View>
+        <Animated.View style={[styles.planetCardOuter, animatedEmblemStyle]}>
+          <LinearGradient
+            colors={
+              theme.mode === 'dark'
+                ? ['rgba(64, 214, 242, 0.75)', 'rgba(132, 90, 242, 0.55)', 'rgba(64, 110, 242, 0.45)']
+                : ['rgba(64, 110, 242, 0.5)', 'rgba(14, 116, 144, 0.45)', 'rgba(124, 77, 255, 0.4)']
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.planetBorderGradient}
+          >
+            <View style={styles.planetImageFrame}>
+              <Image
+                source={LOGIN_PLANET_IMAGE}
+                style={styles.planetImage}
+                resizeMode="cover"
+                accessible={false}
+              />
+            </View>
+          </LinearGradient>
         </Animated.View>
       </View>
 
@@ -265,29 +274,32 @@ export function LoginScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   emblemWrapper: {
     alignItems: 'center',
-    marginTop: 12,
+    marginTop: 10,
     marginBottom: 20,
   },
-  orbitalHalo: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    alignItems: 'center',
-    justifyContent: 'center',
+  planetCardOuter: {
+    width: '100%',
+    maxWidth: 280,
+    shadowColor: '#40D6F2',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.32,
+    shadowRadius: 18,
+    elevation: 8,
   },
-  planetCore: {
-    width: 78,
-    height: 78,
-    borderRadius: 39,
-    position: 'relative',
+  planetBorderGradient: {
+    borderRadius: 22,
+    padding: 1.5,
   },
-  planetHighlight: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    position: 'absolute',
-    top: 12,
-    left: 16,
+  planetImageFrame: {
+    width: '100%',
+    height: 148,
+    borderRadius: 20.5,
+    overflow: 'hidden',
+    backgroundColor: '#050816',
+  },
+  planetImage: {
+    width: '100%',
+    height: '100%',
   },
   heroCopy: {
     marginBottom: 18,

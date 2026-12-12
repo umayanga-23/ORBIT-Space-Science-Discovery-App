@@ -24,6 +24,14 @@ jest.mock('expo-image', () => {
   };
 });
 
+jest.mock('expo-linear-gradient', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    LinearGradient: (props: Record<string, unknown>) => React.createElement(View, props),
+  };
+});
+
 jest.mock('react-native-reanimated', () => {
   const React = require('react');
   const { View } = require('react-native');

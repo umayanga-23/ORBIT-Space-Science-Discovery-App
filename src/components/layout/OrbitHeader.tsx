@@ -1,7 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../theme';
 import { ThemeToggleButton } from '../common/ThemeToggleButton';
+
+const ORBIT_LOGO = require('../../../assets/orbit-logo.jpg');
 
 interface OrbitHeaderProps {
   showThemeToggle?: boolean;
@@ -14,8 +16,22 @@ export function OrbitHeader({ showThemeToggle = true, rightSlot }: OrbitHeaderPr
   return (
     <View style={styles.container}>
       <View style={styles.brandRow} accessible accessibilityRole="header">
-        <View style={[styles.logoOuter, { backgroundColor: theme.colors.primary }]}>
-          <View style={[styles.logoInner, { backgroundColor: theme.colors.accent }]} />
+        <View
+          style={[
+            styles.logoFrame,
+            {
+              borderColor:
+                theme.mode === 'dark' ? 'rgba(64, 214, 242, 0.55)' : theme.colors.border,
+              backgroundColor: '#050816',
+            },
+          ]}
+        >
+          <Image
+            source={ORBIT_LOGO}
+            style={styles.logoImage}
+            resizeMode="cover"
+            accessible={false}
+          />
         </View>
         <View style={styles.brandTextWrap}>
           <Text style={[styles.brandTitle, { color: theme.colors.textPrimary }]}>ORBIT</Text>
@@ -44,17 +60,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  logoOuter: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+  logoFrame: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    borderWidth: 1.25,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoInner: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+  logoImage: {
+    width: 40,
+    height: 40,
   },
   brandTextWrap: {
     justifyContent: 'center',
