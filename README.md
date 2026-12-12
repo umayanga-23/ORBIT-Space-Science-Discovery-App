@@ -259,9 +259,8 @@ npx expo-doctor     # Expo SDK 58 dependency & configuration health check
 
 ## Demo Video
 
-> **TODO — Demo Video Link Pending:**  
-> Add the final ≤3-minute demonstration video link here once recorded (e.g., YouTube Unlisted / Google Drive link).  
-> A complete 2m 45s timed walkthrough script is ready at [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+- **Watch the ORBIT Demo Video (Google Drive):** [ORBIT Application Demonstration](https://drive.google.com/drive/folders/1qi1h770nB2JTqmc4lmEBdMeOhs_na1_N?usp=sharing)
+- **Walkthrough Script:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 
 ---
 
